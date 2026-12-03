@@ -6,7 +6,16 @@ Get **valid, typed JSON out of any LLM**, even one without native structured out
 
 | Function | What it does |
 | --- | --- |
-| `extractJson(text)` | Finds the first JSON object/array in prose or a ```` ```json ```` fence, string-aware; closes truncated output |
+| `extractJson(text)` | Finds the first JSON object/array in prose or a ## Install
+
+```bash
+npm i github:forjoa/llm-json
+```
+
+Ships TypeScript sources (`exports` points at `src/index.ts`), which Vite, Next.js, Expo/Metro, tsx and Bun compile
+directly. Try it in the [playground](https://llm-toolkit-playground.vercel.app).
+
+```` ```json ```` fence, string-aware; closes truncated output |
 | `repairJson(json)` | Fixes comments, trailing commas, single quotes, unquoted keys, `True`/`False`/`None` |
 | `parseLlmJson(text, schema?)` | Extract → parse → repair if needed → validate with zod; never throws, returns readable errors (`age: Expected number…`) |
 | `generateJson(generate, schema)` | Calls your model until the output validates, feeding the previous error back as feedback |
